@@ -1,0 +1,21 @@
+# OS / OneDrive leftovers
+desktop.ini
+Thumbs.db
+.DS_Store
+ehthumbs.db
+[Dd]esktop.ini
+
+# CAD / slicer junk
+*.bak
+*.tmp
+~$*
+*.fcstd1
+*.fusion
+*.f3d.lock
+
+# Python / editor
+.venv/
+__pycache__/
+.idea/
+.vscode/
+*.swp
