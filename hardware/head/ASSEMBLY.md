@@ -1,6 +1,6 @@
-# Head Mount Assembly Guide — GazeG1
+# Head Mount Assembly Guide — RoboGaze
 
-Step-by-step guide to prepare, assemble, and mount the **GazeG1 head kits** onto the **Unitree G1 EDU**, featuring the updated **v3 two-piece OV9732 helmet with integrated rear latch (Issue #1)**.
+Step-by-step guide to prepare, assemble, and mount the **RoboGaze head kits** onto the **Unitree G1 EDU**, featuring the updated **v3 two-piece OV9732 helmet with integrated rear latch (Issue #1)**.
 
 > **Interactive 3D view:** Open [`docs/index.html`](../../docs/index.html) (GitHub Pages) to orbit, zoom, and inspect hotspots directly in the browser.
 

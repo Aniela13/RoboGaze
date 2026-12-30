@@ -1,15 +1,15 @@
-# GazeG1
+# RoboGaze
 
 **Open-source camera rigs for humanoids without head pan/tilt — starting with the Unitree G1 EDU.**
 
 Egocentric and wrist vision for embodied AI. Print, remix, contribute.
 
 <p align="center">
-  <img src="assets/hero_ov9732_g1.png" width="76%" alt="GazeG1 OV9732 v2 head mount with integrated rear latch on Unitree G1 EDU">
+  <img src="assets/hero_ov9732_g1.png" width="76%" alt="RoboGaze OV9732 v2 head mount with integrated rear latch on Unitree G1 EDU">
 </p>
 
 <p align="center">
-  <a href="https://aniela13.github.io/GazeG1/"><strong>🌐 Interactive 3D Viewer</strong></a>
+  <a href="https://aniela13.github.io/RoboGaze/"><strong>🌐 Interactive 3D Viewer</strong></a>
   ·
   <a href="hardware/head/ASSEMBLY.md">Assembly Guide</a>
   ·
@@ -30,7 +30,7 @@ This is an **open-source hardware** project: printable mounts so more people can
 
 The first kits were designed for **[What Bimanuals Can Do? (WBCD 2026)](https://wbcdcompetition.github.io/)**, held with **ICRA 2026** in Vienna. With **NONHUMAN**, the team placed **1st** in **Track 1: Logistics Picking**.
 
-Many research humanoids ship with a **fixed dummy head** — cameras and LiDAR bolted to the torso, **0 neck DoF**. GazeG1 starts on the **Unitree G1 EDU** and is meant to grow into the same class of robots: add an egocentric camera, a 2-DoF neck, or a wrist view without waiting for a factory head joint.
+Many research humanoids ship with a **fixed dummy head** — cameras and LiDAR bolted to the torso, **0 neck DoF**. RoboGaze starts on the **Unitree G1 EDU** and is meant to grow into the same class of robots: add an egocentric camera, a 2-DoF neck, or a wrist view without waiting for a factory head joint.
 
 ---
 
@@ -76,7 +76,7 @@ python scripts/generate_bom.py
 
 ## Demos
 
-### G1 with GazeG1
+### G1 with RoboGaze
 
 On-robot look at the head and wrist camera mounts.
 
@@ -161,7 +161,7 @@ Each kit publishes **STL**, **STEP**, and (where useful) **GLB** so the CAD is a
 ## Repository layout
 
 ```text
-GazeG1/
+RoboGaze/
 ├── README.md                 # Overview, platforms, renders, links
 ├── assets/                   # Hero render for README
 ├── cad/

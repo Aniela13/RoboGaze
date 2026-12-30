@@ -1,6 +1,6 @@
-# 3D Printing Guide — GazeG1
+# 3D Printing Guide — RoboGaze
 
-Recommended slicer parameters, material choices, and strength-orientation notes for printing the GazeG1 mounts cleanly.
+Recommended slicer parameters, material choices, and strength-orientation notes for printing the RoboGaze mounts cleanly.
 
 > Baseline parameters below were extracted directly from the tested Bambu Studio project files in this repo (`hardware/head/zed-mini/print/cover.3mf` and `hardware/head/zed-mini-neck-2dof/print/twist-head-mounts.3mf`).
 

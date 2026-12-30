@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GazeG1 parametric CAD builder (CadQuery) — v4.
+RoboGaze parametric CAD builder (CadQuery) — v4.
 
 Features:
   - Integrates the reinforced rear latch (from zed-mini/cover.stl) onto the
@@ -576,7 +576,7 @@ def export_single_glb(shape: cq.Workplane, path: Path, rgba: list[int], rough=0.
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="GazeG1 parametric CadQuery builder (v4)")
+    parser = argparse.ArgumentParser(description="RoboGaze parametric CadQuery builder (v4)")
     parser.add_argument("--robot", default="unitree_g1")
     parser.add_argument("--servo", default="sts3215")
     parser.add_argument("--skip-step", action="store_true")

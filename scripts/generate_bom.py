@@ -25,7 +25,7 @@ def main() -> None:
     tools = [r for r in rows if r["category"] == "Tool"]
 
     lines = [
-        "# Bill of Materials (BOM) — GazeG1",
+        "# Bill of Materials (BOM) — RoboGaze",
         "",
         "> Auto-generated from [`bom.csv`](bom.csv) by [`scripts/generate_bom.py`](../scripts/generate_bom.py). Edit `bom.csv` and re-run the script to update this table.",
         "",
