@@ -64,8 +64,6 @@ The fixed **OV9732** head mount now uses the same **2-piece split architecture**
 
 ```bash
 python cad/build.py --robot unitree_g1 --servo sts3215
-python scripts/render_steps.py
-python scripts/generate_bom.py
 ```
 
 - Lower `helmet-front` from above, slide `helmet-rear` horizontally from behind so the rear latch hooks under the G1 skull (`Z = 477.5 mm`), and fasten with **4× M3×14 mm** socket head screws + brass heat-set inserts — **no tape required**.
@@ -162,22 +160,19 @@ Each kit publishes **STL**, **STEP**, and (where useful) **GLB** so the CAD is a
 
 ```text
 RoboGaze/
+├── index.html                # Interactive 3D viewer (GitHub Pages, repo root)
 ├── README.md                 # Overview, platforms, renders, links
 ├── assets/                   # Hero render for README
 ├── cad/
 │   ├── source_step/          # Compact extracted STEP bases (published)
 │   ├── configs/              # Robot & servo YAML profiles (unitree_g1, sts3215, xl330)
 │   └── build.py              # Reproducible CadQuery builder
-├── scripts/
-│   ├── render_steps.py       # Automated F3D studio renderer
-│   └── generate_bom.py       # Generates BOM.md from bom.csv
 ├── manufacturing/
 │   ├── bom.csv               # Single source of truth for BOM
-│   ├── BOM.md                # Auto-generated BOM table
+│   ├── BOM.md                # BOM table
 │   └── PRINTING.md           # Slicer settings & orientation notes
-├── docs/                     # GitHub Pages
-│   ├── index.html            # Interactive <model-viewer> 3D viewer
-│   ├── assets/               # Optimized GLB for web viewer
+├── docs/
+│   ├── assets/               # Optimized GLB for the web viewer
 │   ├── assembly/             # Step-by-step visual manual
 │   └── media/                # Videos & renders grouped by kit
 └── hardware/
@@ -198,8 +193,8 @@ Issues and pull requests are welcome: new robot/servo YAML profiles, camera vari
 
 1. Fork the repo
 2. Keep new parts under `hardware/<location>/<camera>/` (and profiles under `cad/configs/`)
-3. Commit **STEP + STL** with the kit; regenerate renders with `python scripts/render_steps.py` and BOM with `python scripts/generate_bom.py`
-4. Open a PR with a short description and a photo if you printed it
+3. Commit **STEP + STL** with the kit, plus a photo if you printed it
+4. Open a PR with a short description
 
 ---
 

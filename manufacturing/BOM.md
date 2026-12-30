@@ -1,6 +1,6 @@
 # Bill of Materials (BOM) — RoboGaze
 
-> Auto-generated from [`bom.csv`](bom.csv) by [`scripts/generate_bom.py`](../scripts/generate_bom.py). Edit `bom.csv` and re-run the script to update this table.
+> Source of truth: [`bom.csv`](bom.csv). Edit the CSV and regenerate this table locally.
 
 ## Components & Fasteners
 
