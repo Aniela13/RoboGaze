@@ -1,6 +1,8 @@
 # GazeG1
 
-**Open-source camera rigs for the Unitree G1 EDU — egocentric and wrist vision for embodied AI.**
+**Open-source camera rigs for humanoids without head pan/tilt — starting with the Unitree G1 EDU.**
+
+Egocentric and wrist vision for embodied AI. Print, remix, contribute.
 
 <p align="center">
   <img src="assets/hero_ov9732_g1.png" width="76%" alt="GazeG1 OV9732 v2 head mount with integrated rear latch on Unitree G1 EDU">
@@ -22,6 +24,40 @@
 
 ---
 
+## About
+
+This is an **open-source hardware** project: printable mounts so more people can build, remix, and contribute.
+
+The first kits were designed for **[What Bimanuals Can Do? (WBCD 2026)](https://wbcdcompetition.github.io/)**, held with **ICRA 2026** in Vienna. With **NONHUMAN**, the team placed **1st** in **Track 1: Logistics Picking**.
+
+Many research humanoids ship with a **fixed dummy head** — cameras and LiDAR bolted to the torso, **0 neck DoF**. GazeG1 starts on the **Unitree G1 EDU** and is meant to grow into the same class of robots: add an egocentric camera, a 2-DoF neck, or a wrist view without waiting for a factory head joint.
+
+---
+
+## Platforms
+
+### Supported now
+
+| Robot | Neck / head DoF (stock) | Kits |
+| --- | --- | --- |
+| **Unitree G1 EDU** | 0 (fixed head) | Head: OV9732, ZED Mini, ZED Mini 2-DoF neck · Wrist: OV9732 |
+
+### Next robots (no stock head pan/tilt)
+
+Same problem as the G1: useful arms, almost no gaze. Profiles and mounts are planned in this order — YAML under `cad/configs/` plus a kit folder when a print is ready.
+
+| Robot | Why it fits | Status |
+| --- | --- | --- |
+| **Unitree H1 / H1-2** | Same family as G1: documented **0 head DoF**, larger dummy head | Next |
+| **Fourier N1** | G1-class platform with **no head joint** in published specs | Planned |
+| **Other 0-neck humanoids** | Research platforms whose cameras sit on a fixed skull or torso | Open to profiles |
+
+Robots that already ship a pan/tilt neck (for example Unitree R1, Booster T1) are a lower priority: the gap this repo fills is **adding gaze where the OEM did not**.
+
+Want a robot on this list? Open an issue with a head STEP (or mesh), camera, and a photo of the skull.
+
+---
+
 ## What's New — Issue #1 (OV9732 v3: 2-Piece Bolted + Rear Latch)
 
 The fixed **OV9732** head mount now uses the same **2-piece split architecture** as `zed-mini` and `zed-mini-neck-2dof` (`helmet-front.stl` + `helmet-rear.stl`), adding an integrated, reinforced **rear latch** with **4 sleek recessed M3 fairings** and a **hidden internal self-aligning crown lip** — generated reproducibly with **Python + CadQuery**:
@@ -35,18 +71,6 @@ python scripts/generate_bom.py
 - Lower `helmet-front` from above, slide `helmet-rear` horizontally from behind so the rear latch hooks under the G1 skull (`Z = 477.5 mm`), and fasten with **4× M3×14 mm** socket head screws + brass heat-set inserts — **no tape required**.
 - Boss clearance to the Unitree G1 EDU skull: **`6.75–7.66 mm`** on all 4 fairings; rear latch clearance: **`1.26 mm`** nominal.
 - Full instructions and cross-sections in [`hardware/head/ASSEMBLY.md`](hardware/head/ASSEMBLY.md).
-
----
-
-## About
-
-This project is **mine**, and it is **open source** so more people can build, remix, and contribute.
-
-I designed these mounts for the **[What Bimanuals Can Do? (WBCD 2026)](https://wbcdcompetition.github.io/)** competition, held with **ICRA 2026** in Vienna. Together with **NONHUMAN**, we took **1st place** in **Track 1: Logistics Picking**.
-
-The hardware exists to make **egocentric (head)** and **wrist** camera views practical on the G1 — the kind of viewpoints embodied-AI stacks actually train and teleoperate from.
-
-> Este repositorio es mío y es open source para que más personas puedan contribuir. Lo diseñé para WBCD en ICRA, donde junto a NONHUMAN obtuvimos el primer puesto. Facilita vistas egocéntricas y de muñeca para embodied AI.
 
 ---
 
@@ -76,9 +100,9 @@ If a player does not show up in the README, open the files above on GitHub — b
 
 ---
 
-## Two contributions
+## Kits
 
-### 1. Head mounts for Unitree G1 EDU
+### 1. Head mounts — Unitree G1 EDU
 
 Three head kits, same robot, different cameras and motion:
 
@@ -88,11 +112,13 @@ Three head kits, same robot, different cameras and motion:
 | **ZED Mini** | ZED Mini | Fixed | [`hardware/head/zed-mini`](hardware/head/zed-mini) |
 | **ZED Mini Neck** | ZED Mini | **2 DOF** (2× STS3215 servos) | [`hardware/head/zed-mini-neck-2dof`](hardware/head/zed-mini-neck-2dof) |
 
-### 2. Wrist mounts for Unitree G1 EDU
+### 2. Wrist mounts — Unitree G1 EDU
 
 OV9732 housing and clamp for **wrist-centric** views on the G1 arm.
 
 Print + STEP: [`hardware/wrist/ov9732`](hardware/wrist/ov9732)
+
+Each kit publishes **STL**, **STEP**, and (where useful) **GLB** so the CAD is as open as the prints.
 
 ---
 
@@ -136,11 +162,10 @@ Print + STEP: [`hardware/wrist/ov9732`](hardware/wrist/ov9732)
 
 ```text
 GazeG1/
-├── PLAN.md                   # Living roadmap and Issue #1 checklist
-├── README.md                 # Overview, F3D renders, links to 3D viewer & docs
+├── README.md                 # Overview, platforms, renders, links
 ├── assets/                   # Hero render for README
 ├── cad/
-│   ├── source_step/          # Compact extracted STEP bases
+│   ├── source_step/          # Compact extracted STEP bases (published)
 │   ├── configs/              # Robot & servo YAML profiles (unitree_g1, sts3215, xl330)
 │   └── build.py              # Reproducible CadQuery builder
 ├── scripts/
@@ -153,12 +178,12 @@ GazeG1/
 ├── docs/                     # GitHub Pages
 │   ├── index.html            # Interactive <model-viewer> 3D viewer
 │   ├── assets/               # Optimized GLB for web viewer
-│   ├── assembly/             # Step-by-step visual manual (Stage 2)
+│   ├── assembly/             # Step-by-step visual manual
 │   └── media/                # Videos & renders grouped by kit
 └── hardware/
     ├── head/
-    │   ├── ASSEMBLY.md       # Step-by-step mounting guide (Issue #1)
-    │   ├── ov9732/           # Updated v2 .step, .stl, .glb with rear latch
+    │   ├── ASSEMBLY.md       # Step-by-step mounting guide
+    │   ├── ov9732/           # STL, STEP, GLB with rear latch
     │   ├── zed-mini/         # Cap, rear cover (tapa), joint, .3mf
     │   └── zed-mini-neck-2dof/
     └── wrist/
@@ -169,11 +194,11 @@ GazeG1/
 
 ## Contributing
 
-Issues and pull requests are welcome: new robot/servo YAML profiles, camera variants, `.3mf` print plates, BOM updates, or photos of your print on a G1.
+Issues and pull requests are welcome: new robot/servo YAML profiles, camera variants, `.3mf` print plates, BOM updates, or photos of your print on a G1 (or another 0-neck humanoid).
 
 1. Fork the repo
 2. Keep new parts under `hardware/<location>/<camera>/` (and profiles under `cad/configs/`)
-3. Regenerate renders with `python scripts/render_steps.py` and BOM with `python scripts/generate_bom.py`
+3. Commit **STEP + STL** with the kit; regenerate renders with `python scripts/render_steps.py` and BOM with `python scripts/generate_bom.py`
 4. Open a PR with a short description and a photo if you printed it
 
 ---
@@ -182,7 +207,7 @@ Issues and pull requests are welcome: new robot/servo YAML profiles, camera vari
 
 [MIT](LICENSE) — use, remix, and ship these designs. Attribution is appreciated.
 
-Not affiliated with Unitree Robotics, Stereolabs, or IEEE/ICRA. Unitree G1 and ZED Mini are trademarks of their owners.
+Not affiliated with Unitree Robotics, Stereolabs, Fourier, or IEEE/ICRA. Unitree G1, Unitree H1, and ZED Mini are trademarks of their owners.
 
 ---
 
@@ -190,4 +215,4 @@ Not affiliated with Unitree Robotics, Stereolabs, or IEEE/ICRA. Unitree G1 and Z
 
 - **Author:** [Aniela](https://github.com/Aniela13)
 - **Competition team:** NONHUMAN — 1st place, WBCD 2026 Track 1 (Logistics Picking) @ ICRA 2026, Vienna
-- **Robot:** Unitree G1 EDU
+- **First supported robot:** Unitree G1 EDU

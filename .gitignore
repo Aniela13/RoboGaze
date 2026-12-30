@@ -20,5 +20,12 @@ __pycache__/
 .vscode/
 *.swp
 
-# Large raw robot STEP assemblies (>100 MB, exceed GitHub file limit)
+# Large raw robot STEP assemblies (>100 MB, exceed GitHub file limit).
+# Kit STEP files under hardware/<location>/<camera>/step/ and cad/source_step/ are published.
 hardware/STEPS/
+
+# Local working plans — keep off GitHub. Assembly guides and CAD stay public.
+PLAN.md
+**/PLAN.md
+*plan_de_mejoras*
+**/plan_de_mejoras*
