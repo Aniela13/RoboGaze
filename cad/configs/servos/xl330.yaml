@@ -1,0 +1,15 @@
+name: xl330
+display_name: "Dynamixel XL330-M288-T Micro Servo"
+source: "Nominal datasheet dimensions for future Phase 2 parametric cradle"
+dimensions_mm:
+  body_length: 28.5
+  body_width: 20.0
+  body_height: 34.0
+  horn_radius: 7.5
+  shaft_offset_from_edge: 10.0
+  mounting_hole_dia: 2.1
+fasteners:
+  case_screws: "M2 x 6"
+  horn_screws: "M2 x 6"
+controller:
+  board: "U2D2 / OpenRB-150 (TTL)"

@@ -1,0 +1,146 @@
+name: unitree_g1
+display_name: "Unitree G1 EDU"
+coordinate_frame: "G1 EDU STEP global (mm), front=-X, rear=+X, up=+Z"
+
+# Measured directly from G1 EDU monocamera.step / ZED mini twist.step
+head:
+  symmetry_y_mm: 278.45
+  helmet_y_align_shift_mm: 1.62   # aligns ov9732_helmet_base to G1 head center
+  rear_shelf_z_mm: 477.5
+  rear_shelf_x_min_mm: 36.1
+  rear_shelf_x_max_mm: 61.1
+  rear_arch_y_span_mm: 95.7
+
+# Standardized M2 fastener system (same 1.5 mm hex key across entire head rig!)
+fasteners:
+  standard: "DIN 912 M2 Socket Head Cap Screw"
+  shaft_dia_mm: 2.0
+  clearance_dia_mm: 2.3           # +0.3 mm print tolerance
+  head_dia_mm: 3.8
+  head_height_mm: 2.0
+  counterbore_dia_mm: 4.3         # +0.5 mm clearance for recessed head
+  counterbore_depth_mm: 2.4       # head sits fully flush/hidden
+  insert:
+    spec: "M2 x 4 mm Brass Heat-Set Insert (OD 3.2-3.5 mm)"
+    outer_dia_mm: 3.5             # visual model OD
+    bore_dia_mm: 3.2              # printed hole for press-fit melt-in tolerance
+    length_mm: 4.0
+    pocket_depth_mm: 4.8          # +0.8 mm melt overflow pocket
+  lengths_mm:
+    helmet_split: 12.0            # 4x M2 x 12 mm (rear -> front)
+    camera_cover: 12.0            # 4x M2 x 12 mm (front cover -> PCB -> case inserts)
+    camera_hinge: 22.0            # 1x M2 x 22 mm (single axle through 23.6 mm hinge)
+
+# Integrated rear latch derived from zed-mini/cover.stl (tapa)
+rear_latch:
+  enabled: true
+  source_step: "cad/source_step/zed_rear_latch_base.step"
+  width_mm: 82.0                  # spans Y=237.45..319.45 (no side screw ears)
+  z_bottom_mm: 468.0
+  z_join_top_mm: 494.5            # clean overlap with helmet rear wall
+  cut_center_x_mm: 14.0           # center of inner arc defining uniform hook depth
+  cut_radius_mm: 33.0             # tip at X=47.0 -> ~14.1 mm engagement under G1 shelf
+  front_trim_x_mm: 32.0           # hard cutoff to remove stray front flange
+  tip_chamfer_mm: 1.6             # lead-in ramp on inner edge for smooth click-on
+  seam_filler:
+    enabled: true
+    z_min_mm: 485.2
+    z_max_mm: 489.6
+    mid_points_xy:
+      - [61.2, -35.0]
+      - [64.7, -30.0]
+      - [66.2, -25.0]
+      - [67.2, -20.0]
+      - [67.8, -15.0]
+      - [68.2, -10.0]
+      - [68.4, -5.0]
+      - [68.45, 0.0]
+      - [68.4, 5.0]
+      - [68.2, 10.0]
+      - [67.8, 15.0]
+      - [67.2, 20.0]
+      - [66.2, 25.0]
+      - [64.7, 30.0]
+      - [61.2, 35.0]
+    half_thickness_mm: 1.0        # 2.0 mm total, safely buried inside 4.2-5.5 mm wall
+
+# 2-piece split for rear-latch installation (matches zed-mini / zed-mini-neck-2dof)
+# REVERSED bolt direction (v4): M2 bolt head enters from REAR (more straight space),
+# keeping the FRONT dome completely solid & smooth (no exposed weakening holes)!
+split_joint:
+  enabled: true
+  split_x_mm: 17.0                # cuts cleanly through solid side pillar
+  seam_gap_mm: 0.15               # per-side axial tolerance (0.30 mm total)
+  boss:
+    radius_mm: 3.4                # sleek Ø6.8 mm barrel (downsized for M2!)
+    front_length_mm: 6.2          # blind solid nose (X = 10.8 .. 17.0), houses M2 insert
+    rear_length_mm: 9.8           # clamp barrel (X = 17.0 .. 26.8), houses M2 head cbore
+    locations:
+      - name: "top_left"
+        dy_mm: 24.0
+        z_mm: 546.5
+        kind: "top"
+      - name: "top_right"
+        dy_mm: -24.0
+        z_mm: 546.5
+        kind: "top"
+      - name: "side_left"
+        dy_mm: 59.8
+        z_mm: 504.0
+        kind: "side"
+      - name: "side_right"
+        dy_mm: -59.8
+        z_mm: 504.0
+        kind: "side"
+  alignment_lip:
+    enabled: true
+    length_mm: 3.5                # projects from front half into rear half
+    thickness_mm: 1.4
+    clearance_mm: 0.25
+    y_half_span_mm: 20.0          # avoids internal ribs at |dY|=37
+    arc_radius_mm: 56.5
+    arc_center_z_mm: 492.0
+
+# OV9732 Camera, Press-Fit + Bolted Camera Cover, and Hinge (measured from STEP)
+camera:
+  center_y_mm: 277.68
+  center_z_mm: 550.36
+  pcb_size_mm: 38.0
+  pcb_front_x_mm: -110.19
+  case_front_rim_x_mm: -110.59
+  case_back_x_mm: -107.09
+  case_outer_width_mm: 40.8
+  case_outer_height_mm: 40.8
+  case_inner_cavity_mm: 38.8
+  hole_spacing_mm: 34.0           # 4x holes at ±17.0 mm
+  lens_dia_mm: 14.0
+  cover:
+    face_thickness_mm: 2.6        # holds flush M2 counterbore (2.2 mm deep)
+    shroud_depth_mm: 2.0          # clears SMD components in front of PCB
+    skirt_depth_mm: 2.4           # inner stepped press-fit lip
+    skirt_clearance_mm: 0.20      # press-fit gap per side inside 38.8 mm cavity
+    skirt_wall_mm: 1.1
+    corner_radius_mm: 2.2
+    front_fillet_mm: 0.9
+    lens_bore_dia_mm: 15.0        # +0.5 mm radial clearance around Ø14 mm lens
+    pry_notch_width_mm: 10.0      # top cutout to pop cover off easily
+    pry_notch_depth_mm: 3.6
+    standoff_outer_dia_mm: 4.6
+  hinge:
+    axis_x_mm: -103.37
+    axis_z_mm: 527.86
+    y_min_mm: 265.88
+    y_max_mm: 289.48
+    old_bore_dia_mm: 3.37
+    ear_y_min_mm: 274.34
+    ear_y_max_mm: 281.48
+
+clearance:
+  g1_shelf_gap_mm: 0.7
+  camera_cable_slot_note: "Front side slot preserved for optional strap/cable routing"
+
+export:
+  stl_tolerance: 0.05
+  stl_angular_tolerance: 0.1
+  glb_tolerance: 0.12
+  glb_angular_tolerance: 0.18

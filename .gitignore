@@ -19,3 +19,6 @@ __pycache__/
 .idea/
 .vscode/
 *.swp
+
+# Large raw robot STEP assemblies (>100 MB, exceed GitHub file limit)
+hardware/STEPS/

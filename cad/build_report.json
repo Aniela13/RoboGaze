@@ -1,0 +1,59 @@
+{
+  "robot": "unitree_g1",
+  "servo": "sts3215",
+  "version": "v4_m2_standardized_with_cover",
+  "build_time_s": 42.43,
+  "brep_valid": true,
+  "fasteners": {
+    "helmet_split": "4x M2 x 12 mm DIN 912 (rear -> front) + 4x M2 brass heat-set inserts",
+    "camera_cover_pcb": "4x M2 x 12 mm DIN 912 (front -> rear) + 4x M2 brass heat-set inserts",
+    "camera_hinge": "1x M2 x 22 mm DIN 912 (through 23.6 mm hinge) + 1x M2 brass heat-set insert",
+    "total_bolts": 9,
+    "total_inserts": 9
+  },
+  "volumes_mm3": {
+    "helmet_front": 50375.3,
+    "helmet_rear": 35934.9,
+    "camera_cover": 4020.8,
+    "camera_case": 4459.7,
+    "total_printed": 94790.7
+  },
+  "estimated_pla_mass_g": 117.5,
+  "estimated_petg_mass_g": 120.4,
+  "latch_shelf_clearance_mm": 1.26,
+  "boss_min_clearance_to_g1_mm": {
+    "top_left": 7.35,
+    "top_right": 7.52,
+    "side_left": 8.14,
+    "side_right": 8.26
+  },
+  "split": {
+    "x_split_mm": 17.0,
+    "bosses": [
+      {
+        "name": "top_left",
+        "y_mm": 302.45,
+        "z_mm": 546.5,
+        "bolt_seat_x": 25.4
+      },
+      {
+        "name": "top_right",
+        "y_mm": 254.45,
+        "z_mm": 546.5,
+        "bolt_seat_x": 25.4
+      },
+      {
+        "name": "side_left",
+        "y_mm": 338.25,
+        "z_mm": 504.0,
+        "bolt_seat_x": 25.4
+      },
+      {
+        "name": "side_right",
+        "y_mm": 218.65,
+        "z_mm": 504.0,
+        "bolt_seat_x": 25.4
+      }
+    ]
+  }
+}

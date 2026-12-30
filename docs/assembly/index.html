@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GazeG1 — Step-by-Step Assembly Manual</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f5c7a;
+      --amber: #e88626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    main { max-width: 1080px; margin: 28px auto; padding: 0 20px 48px; }
+    .intro { margin-bottom: 24px; }
+    .intro h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .intro p { margin: 0; color: var(--muted); }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    @media (max-width: 820px) { .step-card { grid-template-columns: 1fr; } }
+    .media {
+      position: relative;
+      background: #f6f8fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      padding: 12px;
+    }
+    .media img { max-width: 100%; border-radius: 10px; display: block; }
+    .hw-chip {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .step-num span {
+      background: var(--accent);
+      color: #fff;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.25rem; }
+    .body p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 0.95rem; }
+    .sub-pill {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .sub-pill strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>GazeG1 · Assembly Manual (OV9732 v2)</strong>
+    <a href="../index.html">← Back to Interactive 3D Viewer</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>OV9732 Head Mount — Step-by-Step Assembly</h1>
+      <p>Clean studio renders generated automatically by F3D from <code>cad/build.py</code> outputs.</p>
+    </div>
+
+    <article class="step-card">
+      <div class="media">
+        <span class="hw-chip">4× M3 inserts</span>
+        <img src="../media/renders/head-ov9732-v2/helmet_under.png" alt="Step 1 — Prepare rear latch and heat-set inserts" />
+      </div>
+      <div class="body">
+        <div>
+          <div class="step-num"><span>1</span> Preparation</div>
+          <h2>Clean Rear Latch &amp; Press 4× M3 Inserts</h2>
+          <p>Remove tree supports from the curved underside hook groove. With a soldering iron at 220–240 °C, press 4× M3 brass heat-set inserts flush into the flat split-face pockets of <code>helmet-rear.stl</code>.</p>
+        </div>
+        <div class="sub-pill"><strong>Check:</strong> PETG / PLA+ · 4 walls · inserts sit flush with split face</div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="media">
+        <span class="hw-chip">1× OV9732 · 4× M2</span>
+        <img src="../media/renders/head-ov9732-v2/g1_front.png" alt="Step 2 — Mount OV9732 camera module" />
+      </div>
+      <div class="body">
+        <div>
+          <div class="step-num"><span>2</span> Optics</div>
+          <h2>Install the OV9732 Camera &amp; Route Cable</h2>
+          <p>Fasten the 38×38 mm OV9732 board inside the front camera case with 4× M2×6 mm screws. Attach to <code>helmet-front.stl</code> and route the USB cable cleanly inside the side channel toward the neck — clear of the latch and bolts.</p>
+        </div>
+        <div class="sub-pill"><strong>Sub-assembly:</strong> Front dome + Camera case (1×)</div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="media">
+        <span class="hw-chip">2-Piece Fit</span>
+        <img src="../media/renders/head-ov9732-v2/g1_exploded_iso.png" alt="Step 3 — Lower front dome and slide rear latch shell" />
+      </div>
+      <div class="body">
+        <div>
+          <div class="step-num"><span>3</span> Mount on G1</div>
+          <h2>Lower Front Dome, Slide Rear Latch In</h2>
+          <p>Lower <code>helmet-front</code> onto the top/front of the G1 head, then slide <code>helmet-rear</code> horizontally from behind so the rear crescent latch hooks ~14 mm beneath the G1 skull (<code>Z = 477.5 mm</code>) and engages the hidden crown alignment lip.</p>
+        </div>
+        <div class="sub-pill"><strong>Clearance:</strong> 1.26 mm under rear skull shelf · 6.75–7.66 mm at bosses</div>
+      </div>
+    </article>
+
+    <article class="step-card">
+      <div class="media">
+        <span class="hw-chip">4× M3×14 mm</span>
+        <img src="../media/renders/head-ov9732-v2/split_joint_section.png" alt="Step 4 — Fasten 4 recessed M3 screws and verify" />
+      </div>
+      <div class="body">
+        <div>
+          <div class="step-num"><span>4</span> Fasten &amp; Verify</div>
+          <h2>Tighten 4× Recessed M3 Screws</h2>
+          <p>Insert 4× M3×14 mm DIN 912 socket head screws from the front into the recessed counterbores (heads sit flush/hidden inside the streamlined fairings) and tighten evenly with a 2.5 mm hex key.</p>
+        </div>
+        <div class="sub-pill"><strong>Result:</strong> Complete 2-piece OV9732 rig on Unitree G1 EDU (Issue #1 resolved)</div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+name: sts3215
+display_name: "Feetech STS3215 Serial Bus Servo"
+source: "Verified in G1 EDU ZED mini twist.step (STS3215_03a)"
+dimensions_mm:
+  body_length: 45.2
+  body_width: 24.7
+  body_height: 35.0
+  horn_radius: 10.0
+  shaft_offset_from_edge: 12.4
+  mounting_hole_dia: 2.6
+fasteners:
+  case_screws: "M2.5 x 6"
+  horn_screws: "M3 x 8"
+controller:
+  board: "Waveshare Serial Bus Servo Adapter (USB-C / 3-pin Molex)"
+  step_reference: "G1 EDU ZED mini twist.step -> Waveshare_bus_serie_adapter"
